@@ -51,7 +51,7 @@ REQUIRED_SYMBOLS=(
   "soulFeverRemaining"
   "bossFinisherRemaining"
   "hauntTint"
-  "ghost-hand-hd.png"
+  "phantom-wielding-hd.png"
   "mode-ring-hd.png"
 )
 for sym in "${REQUIRED_SYMBOLS[@]}"; do
