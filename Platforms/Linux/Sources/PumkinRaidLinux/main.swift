@@ -40,8 +40,6 @@ private final class PumkinRaidLinuxApp {
   private var secondaryButtonTex: ManagedTexture?
   private var phantomTex: ManagedTexture?
   private var phantomWieldingTex: ManagedTexture?
-  private var ghostHandTex: ManagedTexture?
-  private var ectoplasmBladeTex: ManagedTexture?
   private var bombTex: ManagedTexture?
   private var powerOrbTex: ManagedTexture?
   private var modeRingTex: ManagedTexture?
@@ -367,8 +365,6 @@ private final class PumkinRaidLinuxApp {
       loadTexture(hdDir + "/phantom-hd.png", renderer: renderer)
       ?? loadTexture(imgDir + "/phantom.png", renderer: renderer)
     phantomWieldingTex = loadTexture(hdDir + "/phantom-wielding-hd.png", renderer: renderer)
-    ghostHandTex = loadTexture(hdDir + "/ghost-hand-hd.png", renderer: renderer)
-    ectoplasmBladeTex = loadTexture(hdDir + "/ectoplasm-blade-hd.png", renderer: renderer)
     bombTex = loadTexture(hdDir + "/bomb-hd.png", renderer: renderer)
     powerOrbTex = loadTexture(hdDir + "/power-orb-hd.png", renderer: renderer)
     modeRingTex = loadTexture(hdDir + "/mode-ring-hd.png", renderer: renderer)
@@ -574,7 +570,7 @@ private final class PumkinRaidLinuxApp {
       winterHazardTex, winterPowerTex,
       duckHeroTex, duckTargetTex, duckHalfLeftTex, duckHalfRightTex,
       duckHazardTex, duckPower1Tex, duckPower2Tex,
-      panelTex, primaryButtonTex, secondaryButtonTex, phantomTex, phantomWieldingTex, ghostHandTex, ectoplasmBladeTex,
+      panelTex, primaryButtonTex, secondaryButtonTex, phantomTex, phantomWieldingTex,
       bombTex, powerOrbTex, modeRingTex,
     ]
     var seen = Set<OpaquePointer>()
@@ -1640,7 +1636,7 @@ private final class PumkinRaidLinuxApp {
     switch leaderboard.selectedDojoIndex {
     case 1: return winterHeroTex
     case 2: return duckHeroTex
-    default: return ectoplasmBladeTex != nil ? (phantomWieldingTex ?? phantomTex) : phantomTex
+    default: return phantomWieldingTex ?? phantomTex
     }
   }
 
@@ -1795,17 +1791,6 @@ private final class PumkinRaidLinuxApp {
         maxWidth: heroSize,
         maxHeight: heroSize,
         angleDeg: heroTilt,
-        renderer: renderer
-      )
-    }
-    if leaderboard.selectedDojoIndex == 0 {
-      drawSwordInGhostHand(
-        gx: windowWidth / 2,
-        gy: heroY + heroBob,
-        gSize: heroSize,
-        ghostTiltDeg: heroTilt,
-        swingDeg: sin(animationClock * 2.2) * 8.0,
-        alpha: 255,
         renderer: renderer
       )
     }
@@ -2450,7 +2435,7 @@ private final class PumkinRaidLinuxApp {
     default:
       modalTitle = "HOW TO PLAY • PUMPKIN RAID"
       rows = [
-        (ectoplasmBladeTex, "ECTOPLASM SLASH", "Hold & drag anywhere to cleave pumpkins & chain 3X combos.", (85, 240, 175)),
+        (phantomWieldingTex ?? phantomTex, "ECTOPLASM SLASH", "Hold & drag anywhere to cleave pumpkins & chain 3X combos.", (85, 240, 175)),
         (pumpkinTextures.first, "HAUNTED PUMPKINS", "Slice before they drop! Colliding with the Ghost also costs a life.", (255, 175, 65)),
         (bombTex, "CURSED BOMBS", "Instant Game Over in Classic; -10 points in Arcade.", (240, 75, 115)),
         (sweetTextures.count >= 3 ? sweetTextures[2] : sweetTextures.first, "HALLOWEEN SWEETS", "Peppermint = Freeze, Green Candy = 2X Score, Candy Corn = Frenzy!", (95, 225, 255)),
@@ -2808,18 +2793,6 @@ private final class PumkinRaidLinuxApp {
       let auraR = gSize / 2 + sc(16) + Int32(sin(animationClock * 12.0) * 5.0)
       SDL_SetRenderDrawColor(renderer, 65, 255, 165, 85)
       fillCircle(renderer: renderer, cx: gx, cy: gy, radius: auraR)
-    }
-    if leaderboard.selectedDojoIndex == 0 {
-      let swordSwing = sin(ectoplasmSlashAngle) * (ectoplasmSlashGlow * 36.0)
-      drawSwordInGhostHand(
-        gx: gx,
-        gy: gy,
-        gSize: feverActive ? Int32((Double(gSize) * 1.25).rounded()) : gSize,
-        ghostTiltDeg: ghostTilt,
-        swingDeg: swordSwing,
-        alpha: blinkAlpha,
-        renderer: renderer
-      )
     }
     if damageFlashRemaining > 0 {
       var flash = SDL_Rect(x: 0, y: 0, w: windowWidth, h: windowHeight)
@@ -3648,61 +3621,6 @@ private final class PumkinRaidLinuxApp {
       SDL_RenderCopy(renderer, tex.pointer, nil, &dst)
     } else {
       SDL_RenderCopyEx(renderer, tex.pointer, nil, &dst, angleDeg, nil, SDL_FLIP_NONE)
-    }
-  }
-
-  /// Renders the Ectoplasm Sword pivoted around its grip inside the Ghost's outstretched hand.
-  private func drawSwordInGhostHand(
-    gx: Int32,
-    gy: Int32,
-    gSize: Int32,
-    ghostTiltDeg: Double,
-    swingDeg: Double,
-    alpha: UInt8,
-    renderer: OpaquePointer
-  ) {
-    guard let ecto = ectoplasmBladeTex else { return }
-    let rad = ghostTiltDeg * .pi / 180.0
-    let dx0 = Double(gSize) * 0.41
-    let dy0 = Double(gSize) * -0.18
-    let handX = gx + Int32((dx0 * cos(rad) - dy0 * sin(rad)).rounded())
-    let handY = gy + Int32((dx0 * sin(rad) + dy0 * cos(rad)).rounded())
-    let swordSize = max(16, Int32((Double(gSize) * 1.15).rounded()))
-    let pivotX = Int32((Double(swordSize) * 0.26).rounded())
-    let pivotY = Int32((Double(swordSize) * 0.74).rounded())
-    let totalAngle = ghostTiltDeg * 1.25 + swingDeg
-    var dst = SDL_Rect(x: handX - pivotX, y: handY - pivotY, w: swordSize, h: swordSize)
-    var pivot = SDL_Point(x: pivotX, y: pivotY)
-    SDL_SetTextureAlphaMod(ecto.pointer, alpha)
-    SDL_RenderCopyEx(
-      renderer,
-      ecto.pointer,
-      nil,
-      &dst,
-      totalAngle,
-      &pivot,
-      SDL_FLIP_NONE
-    )
-    SDL_SetTextureAlphaMod(ecto.pointer, 255)
-    if let hand = ghostHandTex {
-      let handSize = max(18, Int32((Double(gSize) * 0.42).rounded()))
-      var handDst = SDL_Rect(
-        x: handX - handSize / 2,
-        y: handY - handSize / 2,
-        w: handSize,
-        h: handSize
-      )
-      SDL_SetTextureAlphaMod(hand.pointer, alpha)
-      SDL_RenderCopyEx(
-        renderer,
-        hand.pointer,
-        nil,
-        &handDst,
-        totalAngle,
-        nil,
-        SDL_FLIP_NONE
-      )
-      SDL_SetTextureAlphaMod(hand.pointer, 255)
     }
   }
 
