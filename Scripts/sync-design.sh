@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Syncs latest verified app icons from sebastienrousseau/TwoofyDesign releases.
-TAG="${1:-v0.0.2}"
+TAG="${1:-v0.0.3}"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 

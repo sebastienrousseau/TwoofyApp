@@ -87,6 +87,9 @@ private final class PumkinRaidLinuxApp {
   private var windowHeight: Int32 = 720
   private var screen: AppScreen = .menu
   private var selectedMode: ArcadeMode = .classic
+  private var isDuelMode = false
+  private var duelP1Score = 0
+  private var duelP2Score = 0
   private var engine = SliceEngine(seed: 1, mode: .classic)
 
   // Ghost blade-wielding hero state (purely visual — never causes self-collision deaths).
@@ -614,8 +617,11 @@ private final class PumkinRaidLinuxApp {
     }
   }
 
-  private func startRun(mode: ArcadeMode) {
+  private func startRun(mode: ArcadeMode, duel: Bool = false) {
     selectedMode = mode
+    isDuelMode = duel
+    duelP1Score = 0
+    duelP2Score = 0
     isPaused = false
     pointerDown = false
     lastPointer = nil
@@ -957,6 +963,8 @@ private final class PumkinRaidLinuxApp {
       if screen != .playing || isPaused { startRun(mode: .zen) }
     case SDL_Keycode(SDLK_3.rawValue):
       if screen != .playing || isPaused { startRun(mode: .arcade) }
+    case SDL_Keycode(SDLK_4.rawValue):
+      if screen != .playing || isPaused { startRun(mode: .arcade, duel: true) }
     default:
       break
     }
@@ -970,13 +978,14 @@ private final class PumkinRaidLinuxApp {
     Int32((Double(value) * uiScale()).rounded())
   }
 
-  private func menuUtilityRects() -> (dojo: SDL_Rect, help: SDL_Rect) {
+  private func menuUtilityRects() -> (duel: SDL_Rect, dojo: SDL_Rect, help: SDL_Rect) {
     let pillW = sc(168)
     let pillH = sc(46)
     let y = sc(20)
+    let duel = SDL_Rect(x: sc(24), y: y, w: pillW, h: pillH)
     let help = SDL_Rect(x: windowWidth - sc(24) - pillW, y: y, w: pillW, h: pillH)
     let dojo = SDL_Rect(x: help.x - sc(12) - pillW, y: y, w: pillW, h: pillH)
-    return (dojo, help)
+    return (duel, dojo, help)
   }
 
   private func menuButtons() -> [ButtonRect] {
@@ -1146,6 +1155,10 @@ private final class PumkinRaidLinuxApp {
       return
     }
     let utils = menuUtilityRects()
+    if contains(utils.duel, x: x, y: y) {
+      startRun(mode: .arcade, duel: true)
+      return
+    }
     if contains(utils.dojo, x: x, y: y) {
       showDojoModal = true
       return
@@ -1163,7 +1176,7 @@ private final class PumkinRaidLinuxApp {
   private func handleGameOverClick(x: Int32, y: Int32) {
     let rects = gameOverButtonRects()
     if contains(rects.play, x: x, y: y) {
-      startRun(mode: selectedMode)
+      startRun(mode: selectedMode, duel: isDuelMode)
     } else if contains(rects.modes, x: x, y: y) {
       screen = .menu
     }
@@ -1174,6 +1187,10 @@ private final class PumkinRaidLinuxApp {
       switch event {
       case .sliced(let id, let kind, let pos, let angle, _):
         if kind == .target {
+          if isDuelMode {
+            let pts = engine.powerState.isDoubleScore ? 2 : 1
+            if pos.x < 0.5 { duelP1Score += pts } else { duelP2Score += pts }
+          }
           playSFX(sliceChunks.randomElement() ?? sliceSFX, at: pos)
           spawnSplitHalves(at: pos, cutAngle: angle)
           cutFlashes.append(CutFlash(x: pos.x, y: pos.y, angle: angle, life: 0.16))
@@ -1204,6 +1221,9 @@ private final class PumkinRaidLinuxApp {
         )
       case .combo(let count, let bonus, let pos):
         heroCheerRemaining = 0.55
+        if isDuelMode {
+          if pos.x < 0.5 { duelP1Score += bonus } else { duelP2Score += bonus }
+        }
         if !comboChimeChunks.isEmpty {
           let pitchIdx = min(comboChimeChunks.count - 1, max(0, count - 3))
           playSFX(comboChimeChunks[pitchIdx], at: pos)
@@ -1266,6 +1286,9 @@ private final class PumkinRaidLinuxApp {
           )
         )
       case .bombSliced(let id, let pos, let fatal):
+        if isDuelMode, !fatal {
+          if pos.x < 0.5 { duelP1Score = max(0, duelP1Score - 10) } else { duelP2Score = max(0, duelP2Score - 10) }
+        }
         playSFX(explodeSFX, at: pos)
         triggerShake(intensity: 12, duration: 0.35)
         splatters.append(makeSplatter(at: pos, seed: id, r: 175, g: 55, b: 225))
@@ -1355,6 +1378,9 @@ private final class PumkinRaidLinuxApp {
         )
       case .blitz(let level, let bonus, let pos):
         heroCheerRemaining = 0.55
+        if isDuelMode {
+          if pos.x < 0.5 { duelP1Score += bonus } else { duelP2Score += bonus }
+        }
         runBestBlitz = max(runBestBlitz, level)
         playSFX(comboChimeChunks.last ?? dingSFX, at: pos)
         triggerShake(intensity: min(12, Double(level) * 2.5), duration: 0.24)
@@ -1430,6 +1456,9 @@ private final class PumkinRaidLinuxApp {
         )
       case .bossSplit(_, let pos):
         heroCheerRemaining = 0.55
+        if isDuelMode {
+          if pos.x < 0.5 { duelP1Score += bonus } else { duelP2Score += bonus }
+        }
         playSFX(comboChimeChunks.last ?? dingSFX, at: pos)
         triggerShake(intensity: 8.5, duration: 0.25)
         callouts.append(
@@ -1773,6 +1802,7 @@ private final class PumkinRaidLinuxApp {
 
     // Clean textured Crypt & Rules pills in top-right (zero debug wireframe clutter).
     let utils = menuUtilityRects()
+    drawButton(utils.duel, title: hintLabel("2P DUEL", key: "4"), isPrimary: false, renderer: renderer)
     drawButton(utils.dojo, title: hintLabel("SETTINGS", key: "O"), isPrimary: false, renderer: renderer)
     drawButton(utils.help, title: hintLabel("HOW TO PLAY", key: "H"), isPrimary: false, renderer: renderer)
 
@@ -2855,6 +2885,30 @@ private final class PumkinRaidLinuxApp {
   }
 
   private func renderHUD(renderer: OpaquePointer) {
+    if isDuelMode {
+      var divider = SDL_Rect(x: windowWidth / 2 - 1, y: sc(66), w: 2, h: windowHeight - sc(90))
+      SDL_SetRenderDrawColor(renderer, 255, 255, 255, 65)
+      SDL_RenderFillRect(renderer, &divider)
+      drawText(
+        "P1: \(duelP1Score)",
+        font: fontMedium,
+        x: sc(28),
+        y: sc(122),
+        color: SDL_Color(r: 95, g: 245, b: 195, a: 255),
+        centered: false,
+        renderer: renderer
+      )
+      drawText(
+        "P2: \(duelP2Score)",
+        font: fontMedium,
+        x: windowWidth - sc(28),
+        y: sc(122),
+        color: SDL_Color(r: 255, g: 205, b: 85, a: 255),
+        centered: false,
+        rightAligned: true,
+        renderer: renderer
+      )
+    }
     if engine.soulFeverRemaining > 0 || engine.powerState.isFrenzy {
       var topVignette = SDL_Rect(x: 0, y: 0, w: windowWidth, h: sc(126))
       SDL_SetRenderDrawColor(renderer, 6, 4, 16, 128)
@@ -3359,12 +3413,22 @@ private final class PumkinRaidLinuxApp {
     )
 
     let reasonText: String
-    switch engine.endReason {
-    case .threeDrops: reasonText = "Dropped 3 Pumpkins"
-    case .ghostHit: reasonText = "Ghost Lost All Lives!"
-    case .bomb: reasonText = "Sliced a Cursed Bomb!"
-    case .timeUp: reasonText = "Round Complete!"
-    case nil: reasonText = ""
+    if isDuelMode {
+      if duelP1Score > duelP2Score {
+        reasonText = "P1 WINS! \(duelP1Score) - \(duelP2Score)"
+      } else if duelP2Score > duelP1Score {
+        reasonText = "P2 WINS! \(duelP2Score) - \(duelP1Score)"
+      } else {
+        reasonText = "TIE GAME! \(duelP1Score) - \(duelP2Score)"
+      }
+    } else {
+      switch engine.endReason {
+      case .threeDrops: reasonText = "Dropped 3 Pumpkins"
+      case .ghostHit: reasonText = "Ghost Lost All Lives!"
+      case .bomb: reasonText = "Sliced a Cursed Bomb!"
+      case .timeUp: reasonText = "Round Complete!"
+      case nil: reasonText = ""
+      }
     }
     drawText(
       reasonText,

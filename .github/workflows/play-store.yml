@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+name: Google Play Store & Web Bundle
+
+on:
+  workflow_dispatch:
+    inputs:
+      design_tag:
+        description: TwoofyDesign release tag to bundle
+        required: false
+        default: v0.0.3
+        type: string
+  push:
+    tags:
+      - 'v*'
+
+permissions: read-all
+
+jobs:
+  play-and-web-bundle:
+    name: Verify Play Assets & Web PWA Bundle
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify AssetManifest & Quality Gates
+        run: ./Scripts/check-quality-gate.sh
+
+      - name: Stage Web PWA & Android Icon Distribution
+        run: |
+          mkdir -p dist/web
+          cp -r Platforms/Web/Web/* dist/web/
+          sha256sum dist/web/* > dist/web/SHA256SUMS
+
+      - name: Upload Web PWA Bundle Artifact
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: twoofy-web-pwa
+          path: dist/web
