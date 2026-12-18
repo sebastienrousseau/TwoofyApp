@@ -22,6 +22,7 @@ private final class TwoofyLinuxApp {
   private var themeMansionTex: ManagedTexture?
   private var themeSnowmanTex: ManagedTexture?
   private var themeDucklingTex: ManagedTexture?
+  private var themeTuxTex: ManagedTexture?
   private var winterHeroTex: ManagedTexture?
   private var winterTargetTex: ManagedTexture?
   private var winterHalfLeftTex: ManagedTexture?
@@ -35,6 +36,11 @@ private final class TwoofyLinuxApp {
   private var duckHazardTex: ManagedTexture?
   private var duckPower1Tex: ManagedTexture?
   private var duckPower2Tex: ManagedTexture?
+  private var tuxHeroTex: ManagedTexture?
+  private var tuxTargetTex: ManagedTexture?
+  private var tuxHalfLeftTex: ManagedTexture?
+  private var tuxHalfRightTex: ManagedTexture?
+  private var tuxHazardTex: ManagedTexture?
   private var panelTex: ManagedTexture?
   private var primaryButtonTex: ManagedTexture?
   private var secondaryButtonTex: ManagedTexture?
@@ -342,6 +348,7 @@ private final class TwoofyLinuxApp {
     themeMansionTex = loadTexture(hdDir + "/theme-haunted-mansion-hd.jpg", renderer: renderer)
     themeSnowmanTex = loadTexture(hdDir + "/theme-snowman-dodge-hd.jpg", renderer: renderer)
     themeDucklingTex = loadTexture(hdDir + "/theme-ugly-duckling-hd.jpg", renderer: renderer)
+    themeTuxTex = loadTexture(hdDir + "/theme-tux-arctic-hd.jpg", renderer: renderer)
     winterHeroTex = loadTexture(hdDir + "/winter-hero-hd.png", renderer: renderer)
     winterTargetTex = loadTexture(hdDir + "/snowball-hd.png", renderer: renderer)
     winterHalfLeftTex = loadTexture(hdDir + "/snowball-half-left-hd.png", renderer: renderer)
@@ -355,6 +362,11 @@ private final class TwoofyLinuxApp {
     duckHazardTex = loadTexture(hdDir + "/duck-hazard-hd.png", renderer: renderer)
     duckPower1Tex = loadTexture(hdDir + "/duck-power1-hd.png", renderer: renderer)
     duckPower2Tex = loadTexture(hdDir + "/duck-power2-hd.png", renderer: renderer)
+    tuxHeroTex = loadTexture(hdDir + "/tux-hero-hd.png", renderer: renderer)
+    tuxTargetTex = loadTexture(hdDir + "/tux-target-hd.png", renderer: renderer)
+    tuxHalfLeftTex = loadTexture(hdDir + "/tux-half-left-hd.png", renderer: renderer)
+    tuxHalfRightTex = loadTexture(hdDir + "/tux-half-right-hd.png", renderer: renderer)
+    tuxHazardTex = loadTexture(hdDir + "/tux-hazard-hd.png", renderer: renderer)
     panelTex =
       loadTexture(hdDir + "/panel-hd.png", renderer: renderer)
       ?? loadTexture(imgDir + "/leaderboard-panel.png", renderer: renderer)
@@ -568,11 +580,12 @@ private final class TwoofyLinuxApp {
   private func freeTexturesAndFonts() {
     let singles: [ManagedTexture?] = [
       backgroundTex, splashTex, gameOverBackdropTex, gameOverBannerTex, sealBannerTex,
-      themeMansionTex, themeSnowmanTex, themeDucklingTex,
+      themeMansionTex, themeSnowmanTex, themeDucklingTex, themeTuxTex,
       winterHeroTex, winterTargetTex, winterHalfLeftTex, winterHalfRightTex,
       winterHazardTex, winterPowerTex,
       duckHeroTex, duckTargetTex, duckHalfLeftTex, duckHalfRightTex,
       duckHazardTex, duckPower1Tex, duckPower2Tex,
+      tuxHeroTex, tuxTargetTex, tuxHalfLeftTex, tuxHalfRightTex, tuxHazardTex,
       panelTex, primaryButtonTex, secondaryButtonTex, phantomTex, phantomWieldingTex,
       bombTex, powerOrbTex, modeRingTex,
     ]
@@ -1099,10 +1112,10 @@ private final class TwoofyLinuxApp {
     let themeY = card.y + sc(84)
     let availH = max(sc(320), rowsEndLimit - themeY)
     let themeH = min(sc(118), max(sc(86), availH * 26 / 100))
-    let themeGap = sc(16)
-    let themeW = (cardW - pad * 2 - themeGap * 2) / 3
+    let themeGap = sc(12)
+    let themeW = (cardW - pad * 2 - themeGap * 3) / 4
     var themes: [SDL_Rect] = []
-    for t in 0..<3 {
+    for t in 0..<4 {
       themes.append(SDL_Rect(x: card.x + pad + Int32(t) * (themeW + themeGap), y: themeY, w: themeW, h: themeH))
     }
     var rows: [SDL_Rect] = []
@@ -1662,6 +1675,7 @@ private final class TwoofyLinuxApp {
     switch leaderboard.selectedDojoIndex {
     case 1: return winterHeroTex
     case 2: return duckHeroTex
+    case 3: return tuxHeroTex
     default: return phantomWieldingTex ?? phantomTex
     }
   }
@@ -1670,6 +1684,7 @@ private final class TwoofyLinuxApp {
     switch leaderboard.selectedDojoIndex {
     case 1: return winterTargetTex
     case 2: return duckTargetTex
+    case 3: return tuxTargetTex
     default: return pumpkinTextures.isEmpty ? nil : pumpkinTextures[variant % pumpkinTextures.count]
     }
   }
@@ -1678,6 +1693,7 @@ private final class TwoofyLinuxApp {
     switch leaderboard.selectedDojoIndex {
     case 1: return variant.isMultiple(of: 2) ? winterHalfLeftTex : winterHalfRightTex
     case 2: return variant.isMultiple(of: 2) ? duckHalfLeftTex : duckHalfRightTex
+    case 3: return variant.isMultiple(of: 2) ? tuxHalfLeftTex : tuxHalfRightTex
     default: return pieceTextures.isEmpty ? nil : pieceTextures[variant % pieceTextures.count]
     }
   }
@@ -1686,6 +1702,7 @@ private final class TwoofyLinuxApp {
     switch leaderboard.selectedDojoIndex {
     case 1: return winterHazardTex
     case 2: return duckHazardTex
+    case 3: return tuxHazardTex
     default: return bombTex
     }
   }
@@ -1713,6 +1730,7 @@ private final class TwoofyLinuxApp {
     switch leaderboard.selectedDojoIndex {
     case 1: return themeSnowmanTex ?? fallback
     case 2: return themeDucklingTex ?? fallback
+    case 3: return themeTuxTex ?? fallback
     default: return fallback
     }
   }
@@ -2253,6 +2271,7 @@ private final class TwoofyLinuxApp {
       ("PUMPKIN RAID", "HALLOWEEN", phantomWieldingTex ?? phantomTex, (255, 152, 48)),
       ("SNOWMAN DODGE", "WINTER", winterHeroTex, (95, 215, 255)),
       ("UGLY DUCKLING", "SPRING", duckHeroTex, (115, 245, 125)),
+      ("TUX ARCTIC", "FREE • ARCTIC", tuxHeroTex, (72, 232, 255)),
     ]
     for (idx, tRect) in modal.themes.enumerated() {
       let spec = themeSpecs[idx]

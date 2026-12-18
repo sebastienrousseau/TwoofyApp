@@ -14,7 +14,7 @@ let package = Package(
     .executable(name: "TwoofyApp", targets: ["TwoofyApp"]),
   ],
   dependencies: [
-    .package(url: "https://github.com/sebastienrousseau/SwiftCoreGames.git", from: "0.0.21"),
+    .package(url: "https://github.com/sebastienrousseau/SwiftCoreGames.git", from: "0.0.22"),
     .package(url: "https://github.com/sebastienrousseau/SwiftCoreWave.git", from: "0.0.8"),
     .package(url: "https://github.com/sebastienrousseau/SwiftCore.git", from: "0.0.4"),
   ],

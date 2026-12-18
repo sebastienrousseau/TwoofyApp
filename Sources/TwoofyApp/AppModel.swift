@@ -43,8 +43,15 @@ final class AppModel: ObservableObject {
     didSet { defaults.set(kidModeEnabled, forKey: Self.kidModeKey) }
   }
   @Published var selectedWorld: GameWorldTheme {
-    didSet { defaults.set(selectedWorld.rawValue, forKey: Self.worldKey) }
+    didSet {
+      guard themeStore.isWorldUnlocked(selectedWorld) else {
+        selectedWorld = .tuxArctic
+        return
+      }
+      defaults.set(selectedWorld.rawValue, forKey: Self.worldKey)
+    }
   }
+  let themeStore: ThemeStoreService
   @Published private(set) var leaderboard: Leaderboard
   @Published private(set) var progress: PlayerProgress
   @Published private(set) var hasCompletedTutorial: Bool
@@ -79,7 +86,13 @@ final class AppModel: ObservableObject {
     arcadeLoadout = arcadeLoadoutStore.load()
     hasCompletedTutorial = defaults.bool(forKey: Self.tutorialKey)
     kidModeEnabled = defaults.bool(forKey: Self.kidModeKey)
-    selectedWorld = GameWorldTheme.clamped(defaults.integer(forKey: Self.worldKey))
+    let store = ThemeStoreService(defaults: defaults)
+    self.themeStore = store
+    let initialWorld =
+      defaults.object(forKey: Self.worldKey) == nil
+      ? GameWorldTheme.tuxArctic
+      : GameWorldTheme.clamped(defaults.integer(forKey: Self.worldKey))
+    selectedWorld = store.isWorldUnlocked(initialWorld) ? initialWorld : .tuxArctic
     equippedAuraID = defaults.string(forKey: Self.auraKey) ?? "aura.none"
     dailyChallenge =
       defaults.data(forKey: Self.dailyChallengeKey)

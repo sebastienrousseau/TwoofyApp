@@ -106,6 +106,9 @@ struct SettingsView: View {
   @State private var parentalGateAnswer = ""
   @State private var parentalGateUnlocked = false
   @State private var showParentalGate = false
+  @State private var pendingPurchaseID: String?
+  @State private var parentalChallenge = ParentalGateChallenge.generate(seed: 42)
+  @State private var parentalInput = ""
 
   var body: some View {
     GeometryReader { proxy in
@@ -161,8 +164,76 @@ struct SettingsView: View {
                   .accessibilityAddTraits(.isHeader)
                 Picker("Game World", selection: $model.selectedWorld) {
                   ForEach(GameWorldTheme.allCases, id: \.self) { world in
-                    Text("\(world.displayName) (\(world.seasonName))").tag(world)
+                    let unlocked = model.themeStore.isWorldUnlocked(world)
+                    Text(
+                      unlocked
+                        ? "\(world.displayName) (\(world.isFreeByDefault ? "FREE" : world.seasonName))"
+                        : "\(world.displayName) (LOCKED)"
+                    ).tag(world)
                   }
+                }
+                VStack(alignment: .leading, spacing: 8) {
+                  ForEach(CryptThemeProduct.catalog) { product in
+                    let unlocked =
+                      product.world.map { model.themeStore.isWorldUnlocked($0) }
+                      ?? model.themeStore.purchasedProductIDs.contains(product.id)
+                    HStack {
+                      VStack(alignment: .leading, spacing: 2) {
+                        Text(product.title).font(RaidTypography.caption).foregroundStyle(.white)
+                        Text(product.subtitle).font(.caption2).foregroundStyle(.white.opacity(0.7))
+                      }
+                      Spacer()
+                      if unlocked {
+                        Text(product.isFreeStarter ? "FREE" : "OWNED")
+                          .font(RaidTypography.caption)
+                          .foregroundStyle(RaidTheme.amber)
+                      } else {
+                        Button("Buy \(model.themeStore.displayPrice(for: product))") {
+                          parentalChallenge = ParentalGateChallenge.generate(
+                            seed: UInt64(Date().timeIntervalSince1970)
+                          )
+                          parentalInput = ""
+                          pendingPurchaseID = product.id
+                          showParentalGate = true
+                        }
+                        .buttonStyle(.borderedProminent)
+                      }
+                    }
+                    .padding(8)
+                    .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.06)))
+                  }
+                  Button("Restore Purchases") {
+                    Task { await model.themeStore.restorePurchases() }
+                  }
+                  .font(RaidTypography.caption)
+                  if let err = model.themeStore.lastErrorMessage {
+                    Text(err).font(.caption2).foregroundStyle(.red)
+                  }
+                }
+                if showParentalGate {
+                  VStack(alignment: .leading, spacing: 8) {
+                    Text("PARENTAL GATE: \(parentalChallenge.prompt)")
+                      .font(RaidTypography.caption)
+                      .foregroundStyle(RaidTheme.amber)
+                    HStack {
+                      TextField("Answer", text: $parentalInput)
+                        .textFieldStyle(.roundedBorder)
+                        .frame(maxWidth: 120)
+                      Button("Verify & Buy") {
+                        if let answer = Int(parentalInput.trimmingCharacters(in: .whitespaces)),
+                          parentalChallenge.verify(answer: answer),
+                          let pid = pendingPurchaseID
+                        {
+                          showParentalGate = false
+                          Task { _ = await model.themeStore.purchase(pid) }
+                        }
+                      }
+                      .buttonStyle(.borderedProminent)
+                      Button("Cancel") { showParentalGate = false }
+                    }
+                  }
+                  .padding(10)
+                  .background(RoundedRectangle(cornerRadius: 8).fill(Color.black.opacity(0.45)))
                 }
                 Text(
                   "Sticker Book: \(model.unlockedStickers.count)/\(StickerCatalog.all.count) seasonal stickers unlocked"

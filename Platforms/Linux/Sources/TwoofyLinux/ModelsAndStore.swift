@@ -167,7 +167,7 @@ struct LeaderboardStore: Codable {
     totalParries = (try? c.decode(Int.self, forKey: .totalParries)) ?? 0
     bestBlitz = (try? c.decode(Int.self, forKey: .bestBlitz)) ?? 0
     selectedBladeIndex = (try? c.decode(Int.self, forKey: .selectedBladeIndex)) ?? 0
-    selectedDojoIndex = min(2, max(0, (try? c.decode(Int.self, forKey: .selectedDojoIndex)) ?? 0))
+    selectedDojoIndex = min(3, max(0, (try? c.decode(Int.self, forKey: .selectedDojoIndex)) ?? 0))
     hoverSliceEnabled = (try? c.decode(Bool.self, forKey: .hoverSliceEnabled)) ?? false
     reducedShake = (try? c.decode(Bool.self, forKey: .reducedShake)) ?? false
     highContrastMode = (try? c.decode(Bool.self, forKey: .highContrastMode)) ?? false
@@ -261,6 +261,7 @@ struct LeaderboardStore: Codable {
     switch selectedDojoIndex {
     case 1: "SNOWMAN DODGE"
     case 2: "UGLY DUCKLING"
+    case 3: "TUX ARCTIC"
     default: "PUMPKIN RAID"
     }
   }
@@ -281,7 +282,7 @@ struct LeaderboardStore: Codable {
   }
 
   mutating func cycleDojo() {
-    let count = 3
+    let count = 4
     for step in 1...count {
       let candidate = (selectedDojoIndex + step) % count
       if isDojoUnlocked(candidate) {

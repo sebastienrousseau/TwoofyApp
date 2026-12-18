@@ -4,70 +4,67 @@
 import Foundation
 import SwiftCoreGames
 
-/// Ethical cosmetic & theme bundle catalog for StoreKit 2 and milestone unlocks.
+/// In-App Purchase product catalog for Twoofy seasonal worlds and bundles.
 public struct CryptThemeProduct: Identifiable, Equatable, Sendable {
+  public static let allWorldsBundleID = "com.sebastienrousseau.twoofy.bundle.allworlds"
+
   public let id: String
-  public let theme: StageTheme?
+  public let world: GameWorldTheme?
   public let title: String
   public let subtitle: String
   public let priceUSD: String
-  public let unlockSlicesMilestone: Int?
-  public let removesInterstitials: Bool
+  public let isFreeStarter: Bool
+  public let unlocksAllWorlds: Bool
 
   public static let catalog: [CryptThemeProduct] = [
     CryptThemeProduct(
-      id: "com.sebastienrousseau.pumkinraid.theme.graveyard",
-      theme: .graveyardMoon,
-      title: "Graveyard Moon",
-      subtitle: "Free starter Halloween haunt",
+      id: "com.sebastienrousseau.twoofy.theme.tuxarctic",
+      world: .tuxArctic,
+      title: "Tux Arctic",
+      subtitle: "Free 3D Linux Tux penguin starter world",
       priceUSD: "FREE",
-      unlockSlicesMilestone: 0,
-      removesInterstitials: false
+      isFreeStarter: true,
+      unlocksAllWorlds: false
     ),
     CryptThemeProduct(
-      id: "com.sebastienrousseau.pumkinraid.theme.mansion",
-      theme: .autumnLantern,
-      title: "Haunted Mansion Pack",
-      subtitle: "Lantern Haunt theme + +12 combo bonus",
+      id: "com.sebastienrousseau.twoofy.theme.pumpkinraid",
+      world: .pumpkinRaid,
+      title: "Pumpkin Raid",
+      subtitle: "3D Halloween Ghost, Ectoplasm Blade & Haunted Pumpkins",
       priceUSD: "$1.99",
-      unlockSlicesMilestone: 40,
-      removesInterstitials: false
+      isFreeStarter: false,
+      unlocksAllWorlds: false
     ),
     CryptThemeProduct(
-      id: "com.sebastienrousseau.pumkinraid.theme.winter",
-      theme: .crystalCrypt,
-      title: "Snowman Dodge Pack",
-      subtitle: "Winter alpine backdrop + +15 combo bonus",
+      id: "com.sebastienrousseau.twoofy.theme.snowmandodge",
+      world: .snowmanDodge,
+      title: "Snowman Dodge",
+      subtitle: "Winter Alpine Snowman, Snowballs & Frost Trail",
       priceUSD: "$1.99",
-      unlockSlicesMilestone: 120,
-      removesInterstitials: false
+      isFreeStarter: false,
+      unlocksAllWorlds: false
     ),
     CryptThemeProduct(
-      id: "com.sebastienrousseau.pumkinraid.theme.duckling",
-      theme: .crystalCrypt,
-      title: "Ugly Duckling Meadow Pack",
-      subtitle: "Storybook meadow backdrop + +15 combo bonus",
+      id: "com.sebastienrousseau.twoofy.theme.uglyduckling",
+      world: .uglyDuckling,
+      title: "Ugly Duckling",
+      subtitle: "Spring Meadow Duckling, Painted Eggs & Pond Ricochet",
       priceUSD: "$1.99",
-      unlockSlicesMilestone: 200,
-      removesInterstitials: false
+      isFreeStarter: false,
+      unlocksAllWorlds: false
     ),
     CryptThemeProduct(
-      id: "com.sebastienrousseau.pumkinraid.adfree",
-      theme: nil,
-      title: "Crypt Pass (Ad-Free)",
-      subtitle: "Removes all forced interstitials permanently",
-      priceUSD: "$2.99",
-      unlockSlicesMilestone: nil,
-      removesInterstitials: true
-    ),
-    CryptThemeProduct(
-      id: "com.sebastienrousseau.pumkinraid.bundle.allthemes",
-      theme: nil,
-      title: "All-Haunts Master Bundle",
-      subtitle: "All Themes, Blades & Ad-Free Crypt Pass",
-      priceUSD: "$4.99",
-      unlockSlicesMilestone: nil,
-      removesInterstitials: true
+      id: allWorldsBundleID,
+      world: nil,
+      title: "All-Worlds Master Pass",
+      subtitle: "Unlocks Pumpkin Raid, Snowman Dodge & Ugly Duckling forever",
+      priceUSD: "$3.99",
+      isFreeStarter: false,
+      unlocksAllWorlds: true
     ),
   ]
+
+  public static func product(for world: GameWorldTheme) -> CryptThemeProduct? {
+    catalog.first { $0.world == world }
+  }
 }
