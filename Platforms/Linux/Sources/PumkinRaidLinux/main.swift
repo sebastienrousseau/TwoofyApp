@@ -1456,9 +1456,6 @@ private final class PumkinRaidLinuxApp {
         )
       case .bossSplit(_, let pos):
         heroCheerRemaining = 0.55
-        if isDuelMode {
-          if pos.x < 0.5 { duelP1Score += bonus } else { duelP2Score += bonus }
-        }
         playSFX(comboChimeChunks.last ?? dingSFX, at: pos)
         triggerShake(intensity: 8.5, duration: 0.25)
         callouts.append(
@@ -2901,11 +2898,10 @@ private final class PumkinRaidLinuxApp {
       drawText(
         "P2: \(duelP2Score)",
         font: fontMedium,
-        x: windowWidth - sc(28),
+        x: windowWidth - sc(86),
         y: sc(122),
         color: SDL_Color(r: 255, g: 205, b: 85, a: 255),
-        centered: false,
-        rightAligned: true,
+        centered: true,
         renderer: renderer
       )
     }
