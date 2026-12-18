@@ -138,7 +138,7 @@ struct RaidTitle: View {
     .shadow(color: .black.opacity(0.85), radius: 2, y: 3)
     .shadow(color: RaidTheme.orange.opacity(0.42), radius: 18)
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel("Pumkin Raid")
+    .accessibilityLabel("Twoofy")
   }
 }
 
@@ -322,7 +322,7 @@ struct MoonPlayButton: View {
   var body: some View {
     Button(action: action) { Color.clear }
       .buttonStyle(MoonArtworkButtonStyle(size: size, pulsing: pulsing))
-      .accessibilityLabel("Play Pumkin Raid")
+      .accessibilityLabel("Play Twoofy")
       .accessibilityHint("Opens game mode selection")
   }
 }

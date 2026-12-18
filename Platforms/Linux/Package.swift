@@ -6,7 +6,7 @@ let package = Package(
   name: "PumkinRaidLinux",
   platforms: [.macOS(.v14)],
   products: [
-    .executable(name: "pumkin-raid", targets: ["PumkinRaidLinux"])
+    .executable(name: "twoofy", targets: ["PumkinRaidLinux"])
   ],
   dependencies: [
     .package(url: "https://github.com/sebastienrousseau/SwiftCoreGames.git", from: "0.0.21"),

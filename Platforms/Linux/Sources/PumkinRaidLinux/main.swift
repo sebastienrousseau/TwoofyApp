@@ -131,7 +131,7 @@ private final class PumkinRaidLinuxApp {
     FileManager.default.homeDirectoryForCurrentUser
       .appendingPathComponent(".local", isDirectory: true)
       .appendingPathComponent("share", isDirectory: true)
-      .appendingPathComponent("pumkin-raid", isDirectory: true)
+      .appendingPathComponent("twoofy", isDirectory: true)
       .appendingPathComponent("scores.json")
   }
 
@@ -177,7 +177,7 @@ private final class PumkinRaidLinuxApp {
 
   private static func locateResourcesPath() -> String {
     let candidates = [
-      "/usr/share/pumkin-raid/Resources",
+      "/usr/share/twoofy/Resources",
       "../../Sources/PumkinRaidApp/Resources",
       "Sources/PumkinRaidApp/Resources",
     ]

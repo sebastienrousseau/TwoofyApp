@@ -33,6 +33,6 @@ struct RaidChallenge: Equatable, Codable {
   }
 
   var shareText: String {
-    "Beat my \(targetScore)-point Pumkin Raid! Challenge code: \(code)"
+    "Beat my \(targetScore)-point Twoofy! Challenge code: \(code)"
   }
 }

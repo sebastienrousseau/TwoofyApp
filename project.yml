@@ -39,7 +39,7 @@ targetTemplates:
       base:
         PRODUCT_NAME: PumkinRaidApp
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Pumkin Raid
+        INFOPLIST_KEY_CFBundleDisplayName: Twoofy
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.games
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
         ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO

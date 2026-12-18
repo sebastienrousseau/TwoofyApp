@@ -1067,7 +1067,7 @@ struct GameOverView: View {
         #if !os(tvOS)
           ShareLink(
             item: model.lastChallenge?.shareText
-              ?? "I scored \(summary.score) points in Pumkin Raid!"
+              ?? "I scored \(summary.score) points in Twoofy!"
           ) {
             RaidArtworkIconLabel(artName: "sweet2", title: "Share")
           }

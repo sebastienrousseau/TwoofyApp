@@ -1,5 +1,5 @@
 # Maintainer: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
-pkgname=pumkin-raid
+pkgname=twoofy
 pkgver=${PKGVER:-0.0.6}
 pkgrel=1
 pkgdesc="Fast-paced deterministic arcade slicing game powered by Swift and SDL2"
@@ -9,11 +9,11 @@ license=('Apache-2.0' 'MIT')
 depends=('sdl2' 'sdl2_image' 'sdl2_ttf' 'sdl2_mixer')
 
 package() {
-  install -Dm755 "${BINARY_PATH}" "${pkgdir}/usr/bin/pumkin-raid"
-  install -Dm644 "${DESKTOP_PATH}" "${pkgdir}/usr/share/applications/pumkin-raid.desktop"
-  install -Dm644 "${ICON_PATH}" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/pumkin-raid.png"
-  install -d "${pkgdir}/usr/share/pumkin-raid/Resources"
-  cp -a "${RESOURCES_PATH}/Images" "${pkgdir}/usr/share/pumkin-raid/Resources/"
-  cp -a "${RESOURCES_PATH}/Audio" "${pkgdir}/usr/share/pumkin-raid/Resources/"
-  cp -a "${RESOURCES_PATH}/Fonts" "${pkgdir}/usr/share/pumkin-raid/Resources/"
+  install -Dm755 "${BINARY_PATH}" "${pkgdir}/usr/bin/twoofy"
+  install -Dm644 "${DESKTOP_PATH}" "${pkgdir}/usr/share/applications/twoofy.desktop"
+  install -Dm644 "${ICON_PATH}" "${pkgdir}/usr/share/icons/hicolor/256x256/apps/twoofy.png"
+  install -d "${pkgdir}/usr/share/twoofy/Resources"
+  cp -a "${RESOURCES_PATH}/Images" "${pkgdir}/usr/share/twoofy/Resources/"
+  cp -a "${RESOURCES_PATH}/Audio" "${pkgdir}/usr/share/twoofy/Resources/"
+  cp -a "${RESOURCES_PATH}/Fonts" "${pkgdir}/usr/share/twoofy/Resources/"
 }

@@ -2,15 +2,15 @@
 set -euo pipefail
 
 VERSION="${1:-0.0.6}"
-BINARY="${2:-.build/release/pumkin-raid}"
+BINARY="${2:-.build/release/twoofy}"
 OUT_DIR="${3:-dist}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 REPO_DIR="$(cd "$ROOT_DIR/../.." && pwd)"
 ICON="$REPO_DIR/Sources/PumkinRaidApp/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
 RESOURCES="$REPO_DIR/Sources/PumkinRaidApp/Resources"
-DESKTOP="$ROOT_DIR/Packaging/pumkin-raid.desktop"
-SPEC="$ROOT_DIR/Packaging/rpm/pumkin-raid.spec"
+DESKTOP="$ROOT_DIR/Packaging/twoofy.desktop"
+SPEC="$ROOT_DIR/Packaging/rpm/twoofy.spec"
 
 RPM_TOP="$(mktemp -d)"
 trap 'rm -rf "$RPM_TOP"' EXIT

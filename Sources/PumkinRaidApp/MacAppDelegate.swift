@@ -40,7 +40,7 @@
         backing: .buffered,
         defer: false
       )
-      window.title = "Pumkin Raid"
+      window.title = "Twoofy"
       window.titleVisibility = .hidden
       window.titlebarAppearsTransparent = true
       window.minSize = NSSize(width: 320, height: 568)
@@ -92,7 +92,7 @@
     private func buildMainMenu() {
       let mainMenu = NSMenu()
       let applicationItem = NSMenuItem()
-      let applicationMenu = NSMenu(title: "Pumkin Raid")
+      let applicationMenu = NSMenu(title: "Twoofy")
       let settingsItem = NSMenuItem(
         title: "Settings & Guide…",
         action: #selector(showGuide),
@@ -102,7 +102,7 @@
       applicationMenu.addItem(settingsItem)
       applicationMenu.addItem(.separator())
       applicationMenu.addItem(
-        withTitle: "Quit Pumkin Raid",
+        withTitle: "Quit Twoofy",
         action: #selector(NSApplication.terminate(_:)),
         keyEquivalent: "q"
       )
