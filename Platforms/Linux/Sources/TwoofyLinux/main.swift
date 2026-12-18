@@ -434,6 +434,7 @@ private final class TwoofyLinuxApp {
     switch dojoIndex {
     case 1: return 1
     case 2: return 2
+    case 3: return 3
     default: return 0
     }
   }
@@ -482,6 +483,9 @@ private final class TwoofyLinuxApp {
     case 2:
       suffix = "-spring"
       musicFile = "music-spring.mp3"
+    case 3:
+      suffix = "-tux"
+      musicFile = "music-tux.mp3"
     default:
       suffix = ""
       musicFile = "mysterious_house.mp3"
