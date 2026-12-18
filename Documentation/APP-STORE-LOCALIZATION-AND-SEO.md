@@ -27,7 +27,7 @@
 
 ## 3. Expanding to All 40 Apple App Store Locales
 
-Currently `PumkinRaidApp` ships **9 locales** (`de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt-BR`, `zh-Hans`) validated by `Scripts/validate-localizations.sh`.
+Currently `TwoofyApp` ships **9 locales** (`de`, `en`, `es`, `fr`, `it`, `ja`, `ko`, `pt-BR`, `zh-Hans`) validated by `Scripts/validate-localizations.sh`.
 
 To cover **all Apple App Store Connect storefronts**, stage localization in 3 tiers using `String Catalogs` (`Localizable.xcstrings`) or `.lproj` parity:
 

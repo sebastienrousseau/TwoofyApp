@@ -5,10 +5,10 @@
 
 ## Overview
 
-PumkinRaidApp is a Swift package (`PumkinRaidApp`) targeting Swift tools version `6.2`.
+TwoofyApp is a Swift package (`TwoofyApp`) targeting Swift tools version `6.2`.
 
 - **Platforms**: iOS 17+, macOS 14+, tvOS 17+
-- **Products**: `PumkinRaidApp` (executable)
+- **Products**: `TwoofyApp` (executable)
 - **Manifest**: `Package.swift`
 
 ## Decisions

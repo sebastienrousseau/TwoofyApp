@@ -8,8 +8,8 @@ OUT_DIR="${4:-dist}"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 REPO_DIR="$(cd "$ROOT_DIR/../.." && pwd)"
-ICON="$REPO_DIR/Sources/PumkinRaidApp/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
-RESOURCES="$REPO_DIR/Sources/PumkinRaidApp/Resources"
+ICON="$REPO_DIR/Sources/TwoofyApp/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+RESOURCES="$REPO_DIR/Sources/TwoofyApp/Resources"
 DESKTOP="$ROOT_DIR/Packaging/twoofy.desktop"
 
 PKG_ROOT="$(mktemp -d)"
@@ -38,7 +38,7 @@ Architecture: ${ARCH}
 Depends: libsdl2-2.0-0, libsdl2-image-2.0-0, libsdl2-ttf-2.0-0, libsdl2-mixer-2.0-0
 Maintainer: Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 Description: Fast-paced deterministic arcade slicing game powered by Swift and SDL2
- Native Linux build of PumkinRaid sharing the deterministic GameEngineLib
+ Native Linux build of Twoofy sharing the deterministic GameEngineLib
  simulation with Apple and Web releases.
 EOF
 

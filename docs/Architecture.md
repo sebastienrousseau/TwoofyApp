@@ -1,6 +1,6 @@
 # Architecture
 
-PumkinRaidApp uses a functional-core, imperative-shell architecture.
+TwoofyApp uses a functional-core, imperative-shell architecture.
 
 ```text
 Input (keyboard / touch / pointer / remote)
@@ -19,7 +19,7 @@ Input (keyboard / touch / pointer / remote)
 
 - `GameEngineLib` is pure Swift and contains no UI, device, or rendering imports.
   Its seeded random generator makes a run reproducible in tests and future replays.
-- `PumkinRaidApp` is the Apple host. SwiftUI owns navigation, SpriteKit owns the
+- `TwoofyApp` is the Apple host. SwiftUI owns navigation, SpriteKit owns the
   real-time scene, and AVFoundation/CoreMotion/GameController adapt each device.
 - `Platforms/Web` is a Swift WebAssembly executable. JavaScriptKit only bridges
   Swift to browser Canvas, DOM events, and animation frames.

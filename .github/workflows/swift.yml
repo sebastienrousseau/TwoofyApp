@@ -32,7 +32,7 @@ jobs:
       - name: Enforce Swift formatting
         run: swift format lint --strict --recursive Sources Tests
       - name: Validate privacy manifest
-        run: plutil -lint Sources/PumkinRaidApp/Resources/PrivacyInfo.xcprivacy
+        run: plutil -lint Sources/TwoofyApp/Resources/PrivacyInfo.xcprivacy
       - name: Validate localization parity
         run: ./Scripts/validate-localizations.sh
       - name: Validate licensed asset integrity and budgets
@@ -51,24 +51,24 @@ jobs:
         run: brew install xcodegen && xcodegen generate
       - name: Build unsigned iOS/iPadOS Release app
         run: |
-          xcodebuild -quiet -project PumkinRaidApp.xcodeproj \
-            -scheme PumkinRaidApp-iOS -configuration Release \
+          xcodebuild -quiet -project TwoofyApp.xcodeproj \
+            -scheme TwoofyApp-iOS -configuration Release \
             -destination 'generic/platform=iOS' \
             -derivedDataPath .build/xcode-ios \
             -clonedSourcePackagesDirPath .build/xcode-packages \
             CODE_SIGNING_ALLOWED=NO build
       - name: Build unsigned tvOS Release app
         run: |
-          xcodebuild -quiet -project PumkinRaidApp.xcodeproj \
-            -scheme PumkinRaidApp-tvOS -configuration Release \
+          xcodebuild -quiet -project TwoofyApp.xcodeproj \
+            -scheme TwoofyApp-tvOS -configuration Release \
             -destination 'generic/platform=tvOS' \
             -derivedDataPath .build/xcode-tvos \
             -clonedSourcePackagesDirPath .build/xcode-packages \
             CODE_SIGNING_ALLOWED=NO build
       - name: Build unsigned macOS Release app
         run: |
-          xcodebuild -quiet -project PumkinRaidApp.xcodeproj \
-            -scheme PumkinRaidApp-macOS -configuration Release \
+          xcodebuild -quiet -project TwoofyApp.xcodeproj \
+            -scheme TwoofyApp-macOS -configuration Release \
             -destination 'platform=macOS' \
             -derivedDataPath .build/xcode-macos \
             -clonedSourcePackagesDirPath .build/xcode-packages \

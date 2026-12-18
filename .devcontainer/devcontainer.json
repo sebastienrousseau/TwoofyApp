@@ -1,5 +1,5 @@
 {
-  "name": "PumkinRaidApp",
+  "name": "TwoofyApp",
   "image": "swift:6.2-noble",
   "customizations": {
     "vscode": {

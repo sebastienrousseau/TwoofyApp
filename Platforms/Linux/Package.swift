@@ -3,10 +3,10 @@
 import PackageDescription
 
 let package = Package(
-  name: "PumkinRaidLinux",
+  name: "TwoofyLinux",
   platforms: [.macOS(.v14)],
   products: [
-    .executable(name: "twoofy", targets: ["PumkinRaidLinux"])
+    .executable(name: "twoofy", targets: ["TwoofyLinux"])
   ],
   dependencies: [
     .package(url: "https://github.com/sebastienrousseau/SwiftCoreGames.git", from: "0.0.21"),
@@ -22,7 +22,7 @@ let package = Package(
       ]
     ),
     .executableTarget(
-      name: "PumkinRaidLinux",
+      name: "TwoofyLinux",
       dependencies: [
         "CSDL2",
         .product(name: "SwiftCoreGames", package: "SwiftCoreGames"),

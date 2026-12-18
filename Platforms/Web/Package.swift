@@ -3,10 +3,10 @@
 import PackageDescription
 
 let package = Package(
-  name: "PumkinRaidWeb",
+  name: "TwoofyWeb",
   platforms: [.macOS(.v14)],
   products: [
-    .executable(name: "PumkinRaidWeb", targets: ["PumkinRaidWeb"])
+    .executable(name: "TwoofyWeb", targets: ["TwoofyWeb"])
   ],
   dependencies: [
     .package(url: "https://github.com/sebastienrousseau/SwiftCoreGames.git", from: "0.0.21"),
@@ -15,7 +15,7 @@ let package = Package(
   ],
   targets: [
     .executableTarget(
-      name: "PumkinRaidWeb",
+      name: "TwoofyWeb",
       dependencies: [
         .product(name: "SwiftCoreGames", package: "SwiftCoreGames"),
         .product(name: "SwiftCore", package: "SwiftCore"),

@@ -3,7 +3,7 @@
 import PackageDescription
 
 let package = Package(
-  name: "PumkinRaidApp",
+  name: "TwoofyApp",
   defaultLocalization: "en",
   platforms: [
     .iOS(.v17),
@@ -11,7 +11,7 @@ let package = Package(
     .tvOS(.v17),
   ],
   products: [
-    .executable(name: "PumkinRaidApp", targets: ["PumkinRaidApp"]),
+    .executable(name: "TwoofyApp", targets: ["TwoofyApp"]),
   ],
   dependencies: [
     .package(url: "https://github.com/sebastienrousseau/SwiftCoreGames.git", from: "0.0.21"),
@@ -20,7 +20,7 @@ let package = Package(
   ],
   targets: [
     .executableTarget(
-      name: "PumkinRaidApp",
+      name: "TwoofyApp",
       dependencies: [
         .product(name: "SwiftCoreGames", package: "SwiftCoreGames"),
         .product(name: "SwiftCoreWave", package: "SwiftCoreWave"),
@@ -29,8 +29,8 @@ let package = Package(
       resources: [.process("Resources")]
     ),
     .testTarget(
-      name: "PumkinRaidAppTests",
-      dependencies: ["PumkinRaidApp", .product(name: "SwiftCoreGames", package: "SwiftCoreGames")]
+      name: "TwoofyAppTests",
+      dependencies: ["TwoofyApp", .product(name: "SwiftCoreGames", package: "SwiftCoreGames")]
     ),
   ]
 )

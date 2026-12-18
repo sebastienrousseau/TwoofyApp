@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-REFERENCE="Sources/PumkinRaidApp/Resources/en.lproj/Localizable.strings"
+REFERENCE="Sources/TwoofyApp/Resources/en.lproj/Localizable.strings"
 LOCALES=(
   ar ca cs da de el en en-AU en-CA en-GB es es-MX fi fr fr-CA
   he hi hr hu id it ja ko ms nb nl pl pt-BR pt-PT ro ru sk sv
@@ -13,7 +13,7 @@ extract_keys() {
 }
 
 for locale in "${LOCALES[@]}"; do
-  candidate="Sources/PumkinRaidApp/Resources/${locale}.lproj/Localizable.strings"
+  candidate="Sources/TwoofyApp/Resources/${locale}.lproj/Localizable.strings"
   plutil -lint "$candidate" >/dev/null
   if ! diff -u <(extract_keys "$REFERENCE") <(extract_keys "$candidate"); then
     echo "Localization keys differ for ${locale}" >&2

@@ -7,12 +7,12 @@ echo "[1/6] Checking asset integrity and Web bundle budget..."
 ./Scripts/validate-assets.sh
 
 echo "[2/6] Checking 39-locale App Store key parity..."
-REF="Sources/PumkinRaidApp/Resources/en.lproj/Localizable.strings"
+REF="Sources/TwoofyApp/Resources/en.lproj/Localizable.strings"
 extract_keys() {
   sed -n 's/^"\([^"]*\)"[[:space:]]*=.*/\1/p' "$1" | LC_ALL=C sort
 }
 LOCALE_COUNT=0
-for dir in Sources/PumkinRaidApp/Resources/*.lproj; do
+for dir in Sources/TwoofyApp/Resources/*.lproj; do
   LOCALE_COUNT=$((LOCALE_COUNT + 1))
   if ! diff -u <(extract_keys "$REF") <(extract_keys "${dir}/Localizable.strings"); then
     echo "ERROR: Localization key mismatch in ${dir}" >&2
@@ -34,7 +34,7 @@ for pkg in Package.swift Platforms/Linux/Package.swift Platforms/Web/Package.swi
 done
 
 echo "[4/6] Checking Halloween terminology (no Dojo regressions in UI strings)..."
-LINUX_MAIN="Platforms/Linux/Sources/PumkinRaidLinux/main.swift"
+LINUX_MAIN="Platforms/Linux/Sources/TwoofyLinux/main.swift"
 if grep -En '"[^"]*DOJO[^"]*"|"Dojo [^"]*"' "$LINUX_MAIN"; then
   echo "ERROR: Found forbidden Dojo UI copy in $LINUX_MAIN (use Crypt/Haunt/Graveyard)" >&2
   exit 1

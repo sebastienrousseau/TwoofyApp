@@ -8,7 +8,7 @@
 
 ## Context
 
-PumkinRaidApp is part of the `sebastienrousseau` Swift portfolio and targets L3 (Gold / Core Infrastructure) compliance as defined in `AGENTS.md` section 5.
+TwoofyApp is part of the `sebastienrousseau` Swift portfolio and targets L3 (Gold / Core Infrastructure) compliance as defined in `AGENTS.md` section 5.
 
 ## Decision
 

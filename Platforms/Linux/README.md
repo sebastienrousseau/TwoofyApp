@@ -1,4 +1,4 @@
-# PumkinRaid for Linux (Native Swift + SDL2)
+# Twoofy for Linux (Native Swift + SDL2)
 
 Native Linux frontend sharing the exact deterministic `GameEngineLib` + `SwiftCore`
 simulation with Apple and Web releases. Zero third-party Swift Package dependencies —

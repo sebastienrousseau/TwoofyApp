@@ -6,7 +6,7 @@ CI requires 100% function coverage and 100% line coverage for both unit-test lay
 
 - `GameEngineLib`: every deterministic simulation, input, replay, progression,
   leaderboard, wave, and settings source file.
-- `PumkinRaidApp`: application state/navigation, save migration, local leaderboard,
+- `TwoofyApp`: application state/navigation, save migration, local leaderboard,
   and resource-loading services.
 
 Run `./Scripts/check-coverage.sh` in either repository to reproduce the enforced

@@ -1,6 +1,6 @@
 # Development Guide
 
-This document describes how to build, test, and contribute to PumkinRaidApp.
+This document describes how to build, test, and contribute to TwoofyApp.
 
 ## Prerequisites
 

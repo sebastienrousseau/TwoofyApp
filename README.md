@@ -1,19 +1,19 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
 
 <p align="center">
-  <img src="docs/assets/logo.svg" alt="PumkinRaidApp logo" width="128" />
+  <img src="docs/assets/logo.svg" alt="TwoofyApp logo" width="128" />
 </p>
 
-<h1 align="center">PumkinRaidApp</h1>
+<h1 align="center">TwoofyApp</h1>
 
 <p align="center">
   A pure-Swift Apple game and WebAssembly arcade experience powered by GameEngineLib.
 </p>
 
 <p align="center">
-  <a href="https://github.com/sebastienrousseau/PumkinRaidApp/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/PumkinRaidApp/swift.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
+  <a href="https://github.com/sebastienrousseau/TwoofyApp/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/TwoofyApp/swift.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="#platforms"><img src="https://img.shields.io/badge/platforms-iOS%20%7C%20iPadOS%20%7C%20tvOS%20%7C%20macOS%20%7C%20Web-blue.svg?style=for-the-badge" alt="Platforms" height="28" /></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/PumkinRaidApp"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/PumkinRaidApp?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/TwoofyApp"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/TwoofyApp?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="https://www.bestpractices.dev/projects/18107"><img src="https://www.bestpractices.dev/projects/18107/badge" alt="OpenSSF Best Practices" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="Package.swift"><img src="https://img.shields.io/badge/Swift-6.0+-93450a.svg?style=for-the-badge&logo=swift" alt="Swift 6.0+" height="28" /></a>
@@ -85,11 +85,11 @@ This repository is a modern rewrite of the original cocos2d game, rebuilt from s
 ## Repository layout
 
 ```text
-PumkinRaidApp/
+TwoofyApp/
 ├── .github/workflows/          Continuous integration
 ├── docs/              Architecture, design, and web guides
 ├── Platforms/Web/              Swift WebAssembly browser executable
-├── Sources/PumkinRaidApp/      Apple app, renderer, input, audio, resources
+├── Sources/TwoofyApp/      Apple app, renderer, input, audio, resources
 ├── Package.swift               Canonical Swift package
 └── project.yml                 Optional generated iOS Xcode project
 ```
@@ -105,7 +105,7 @@ PumkinRaidApp/
 Open `Package.swift` with Xcode or run the CLI executable:
 
 ```bash
-swift run PumkinRaidApp
+swift run TwoofyApp
 ```
 
 ### iPhone and iPad
@@ -115,14 +115,14 @@ The Swift package can be opened directly in Xcode. An optional generated project
 ```bash
 brew install xcodegen
 xcodegen generate
-open PumkinRaidApp.xcodeproj
+open TwoofyApp.xcodeproj
 ```
 
-Choose a development team, then run the `PumkinRaidApp` scheme on iOS 17+.
+Choose a development team, then run the `TwoofyApp` scheme on iOS 17+.
 
 ### Apple TV
 
-Open `Package.swift` in Xcode, select the `PumkinRaidApp` product and an Apple TV 17+ destination. The shared app source conditionally enables GameController and remote input without forking gameplay rules.
+Open `Package.swift` in Xcode, select the `TwoofyApp` product and an Apple TV 17+ destination. The shared app source conditionally enables GameController and remote input without forking gameplay rules.
 
 ### HTML5 Web Target
 
@@ -141,7 +141,7 @@ npm run test:browsers
 ```bash
 swift format lint --strict --recursive Sources Tests
 swift test
-plutil -lint Sources/PumkinRaidApp/Resources/PrivacyInfo.xcprivacy
+plutil -lint Sources/TwoofyApp/Resources/PrivacyInfo.xcprivacy
 ./Scripts/validate-assets.sh
 ```
 
@@ -173,4 +173,4 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 Copyright © 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>. All rights reserved.
 
-Source code is dual-licensed under the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT License](LICENSE-MIT), at your option. Artwork, fonts, sound effects, and music bundled under `Sources/PumkinRaidApp/Resources` are subject to the terms documented in [Asset Provenance](docs/AssetProvenance.md) and [NOTICE.md](NOTICE.md).
+Source code is dual-licensed under the [Apache License, Version 2.0](LICENSE-APACHE) or the [MIT License](LICENSE-MIT), at your option. Artwork, fonts, sound effects, and music bundled under `Sources/TwoofyApp/Resources` are subject to the terms documented in [Asset Provenance](docs/AssetProvenance.md) and [NOTICE.md](NOTICE.md).

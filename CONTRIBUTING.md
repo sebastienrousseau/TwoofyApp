@@ -1,4 +1,4 @@
-# Contributing to PumkinRaidApp
+# Contributing to TwoofyApp
 
 Thanks for helping improve Pumkin Raid. Open an issue before beginning a large
 feature so gameplay, visual direction, and platform behavior can be agreed first.
@@ -16,4 +16,4 @@ Code should compile with Swift 6 strict concurrency. Preserve accessibility labe
 keyboard navigation, safe-area spacing, and reduced-motion behavior. Do not add new
 artwork or audio unless its redistribution terms are documented.
 
-Report bugs at https://github.com/sebastienrousseau/PumkinRaidApp/issues.
+Report bugs at https://github.com/sebastienrousseau/TwoofyApp/issues.

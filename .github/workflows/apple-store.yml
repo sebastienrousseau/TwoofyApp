@@ -5,17 +5,8 @@ name: Apple App Store & TestFlight
 on:
   workflow_dispatch:
     inputs:
-      platform:
-        description: Target Apple platform (iOS, macOS, or tvOS)
-        required: true
-        default: iOS
-        type: choice
-        options:
-          - iOS
-          - macOS
-          - tvOS
       upload_testflight:
-        description: Upload archive to TestFlight when App Store Connect secrets are configured
+        description: Upload archives to TestFlight when App Store Connect secrets are configured
         required: false
         default: false
         type: boolean
@@ -26,8 +17,8 @@ on:
 permissions: read-all
 
 jobs:
-  apple-package:
-    name: Build & Package Apple (${{ inputs.platform || 'iOS' }})
+  apple-tests:
+    name: Swift Package Tests (macOS)
     runs-on: macos-latest
     steps:
       - name: Checkout
@@ -35,24 +26,47 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Verify TwoofyApp Swift Package & Tests
+      - name: Run TwoofyApp Tests
         run: swift test --enable-code-coverage
 
-      - name: Archive Apple App (when Xcode project is present)
-        env:
-          TARGET_PLATFORM: ${{ inputs.platform || 'iOS' }}
+  apple-package:
+    name: Archive Apple (${{ matrix.platform }})
+    needs: apple-tests
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [iOS, macOS, tvOS]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install XcodeGen & Generate TwoofyApp.xcodeproj
         run: |
-          if ls *.xcodeproj >/dev/null 2>&1 || ls *.xcworkspace >/dev/null 2>&1; then
-            xcodebuild -scheme PumkinRaidApp \
-              -destination "generic/platform=${TARGET_PLATFORM}" \
-              -archivePath "dist/Twoofy-${TARGET_PLATFORM}.xcarchive" \
-              archive CODE_SIGNING_ALLOWED=NO
-          else
-            echo "SwiftPM package verified; skipping xcodebuild archive without .xcodeproj."
-          fi
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Archive Twoofy (${{ matrix.platform }})
+        env:
+          TARGET_PLATFORM: ${{ matrix.platform }}
+        run: |
+          xcodebuild -quiet -project TwoofyApp.xcodeproj \
+            -scheme "TwoofyApp-${TARGET_PLATFORM}" \
+            -configuration Release \
+            -destination "generic/platform=${TARGET_PLATFORM}" \
+            -archivePath "dist/Twoofy-${TARGET_PLATFORM}.xcarchive" \
+            archive CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload xcarchive Artifact
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
+        with:
+          name: twoofy-${{ matrix.platform }}-xcarchive
+          path: dist/Twoofy-${{ matrix.platform }}.xcarchive
 
       - name: Upload to App Store Connect / TestFlight
-        if: ${{ inputs.upload_testflight == true && env.APPSTORE_KEY_ID != '' }}
+        if: ${{ inputs.upload_testflight == true && matrix.platform == 'iOS' && env.APPSTORE_KEY_ID != '' }}
         env:
           APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
           APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
