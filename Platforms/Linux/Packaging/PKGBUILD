@@ -2,9 +2,9 @@
 pkgname=twoofy
 pkgver=${PKGVER:-0.0.6}
 pkgrel=1
-pkgdesc="Fast-paced deterministic arcade slicing game powered by Swift and SDL2"
+pkgdesc="Twoofy — Fast-paced seasonal arcade slicing game powered by Swift and SDL2"
 arch=('x86_64' 'aarch64')
-url="https://github.com/sebastienrousseau/PumkinRaidApp"
+url="https://github.com/sebastienrousseau/TwoofyApp"
 license=('Apache-2.0' 'MIT')
 depends=('sdl2' 'sdl2_image' 'sdl2_ttf' 'sdl2_mixer')
 

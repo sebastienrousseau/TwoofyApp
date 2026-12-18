@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=PumkinRaid
-Comment=Fast-paced deterministic arcade slicing game powered by Swift and SDL2
+Name=Twoofy
+Comment=Twoofy — Fast-paced seasonal arcade slicing game powered by Swift and SDL2
 Exec=twoofy
 Icon=twoofy
 Terminal=false
 Categories=Game;ArcadeGame;
-Keywords=game;arcade;pumpkin;slice;swift;
+Keywords=game;arcade;twoofy;pumpkin;snowman;duckling;slice;swift;

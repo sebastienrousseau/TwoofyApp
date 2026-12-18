@@ -220,7 +220,7 @@ private final class PumkinRaidLinuxApp {
 
     let flags = SDL_WINDOW_SHOWN.rawValue | SDL_WINDOW_RESIZABLE.rawValue
     window = SDL_CreateWindow(
-      "PumkinRaid",
+      "Twoofy",
       Int32(SDL_WINDOWPOS_CENTERED_MASK),
       Int32(SDL_WINDOWPOS_CENTERED_MASK),
       windowWidth,

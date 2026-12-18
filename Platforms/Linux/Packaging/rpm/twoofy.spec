@@ -1,13 +1,13 @@
 Name:           twoofy
 Version:        %{?_version}%{!?_version:0.0.6}
 Release:        1%{?dist}
-Summary:        Fast-paced deterministic arcade slicing game powered by Swift and SDL2
+Summary:        Twoofy — Fast-paced seasonal arcade slicing game powered by Swift and SDL2
 License:        Apache-2.0 OR MIT
-URL:            https://github.com/sebastienrousseau/PumkinRaidApp
+URL:            https://github.com/sebastienrousseau/TwoofyApp
 Requires:       SDL2, SDL2_image, SDL2_ttf, SDL2_mixer
 
 %description
-Native Linux build of PumkinRaid sharing the deterministic GameEngineLib
+Native Linux build of Twoofy sharing the deterministic SwiftCoreGames
 simulation with Apple and Web releases.
 
 %install
