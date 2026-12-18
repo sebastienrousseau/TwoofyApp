@@ -1020,6 +1020,9 @@ private final class TwoofyLinuxApp {
     case 2:
       classicSub = "3 LIVES • AVOID DUCKS"
       arcadeSub = "60 SEC • BONUSES & -10 DUCKS"
+    case 3:
+      classicSub = "3 LIVES • AVOID SEA MINES"
+      arcadeSub = "60 SEC • POWER-UPS & -10 MINES"
     default:
       classicSub = "3 LIVES • AVOID BOMBS"
       arcadeSub = "60 SEC • SWEETS & -10 BOMBS"
@@ -1213,7 +1216,7 @@ private final class TwoofyLinuxApp {
           cutFlashes.append(CutFlash(x: pos.x, y: pos.y, angle: angle, life: 0.16))
           let splatCol: (UInt8, UInt8, UInt8)
           switch leaderboard.selectedDojoIndex {
-          case 1: splatCol = (135, 225, 255)
+          case 1, 3: splatCol = (135, 225, 255)
           case 2: splatCol = (110, 225, 95)
           default: splatCol = (255, 132, 28)
           }
@@ -1713,7 +1716,7 @@ private final class TwoofyLinuxApp {
 
   private func themePowerTexture(_ power: SpecialPowerKind) -> ManagedTexture? {
     switch leaderboard.selectedDojoIndex {
-    case 1:
+    case 1, 3:
       return winterPowerTex
     case 2:
       switch power {
@@ -1828,7 +1831,7 @@ private final class TwoofyLinuxApp {
     // Theme-specific hero (Ghost + Ectoplasm Sword in Halloween; Snowman in Winter; Duckling in Spring).
     let buttons = menuButtons()
     let ringTop = buttons.first?.rect.y ?? (windowHeight / 2)
-    let heroSize = leaderboard.selectedDojoIndex == 1 ? sc(166) : sc(136)
+    let heroSize = (leaderboard.selectedDojoIndex == 1 || leaderboard.selectedDojoIndex == 3) ? sc(162) : sc(136)
     let heroY = max(heroSize / 2 + sc(26), ringTop - sc(215))
     let heroBob = Int32(sin(animationClock * 2.6) * 8.0)
     let heroTilt = sin(animationClock * 1.4) * 5.0
@@ -1853,16 +1856,20 @@ private final class TwoofyLinuxApp {
     case 2:
       menuTitle = "UGLY DUCKLING"
       menuTagline = "Slice spring leaves. Dodge naughty ducks. Reap meadow friends!"
+    case 3:
+      menuTitle = "TUX ARCTIC"
+      menuTagline = "Slice Arctic herring. Dodge sea mines. Ride the Aurora!"
     default:
-      menuTitle = "PUMKIN RAID"
+      menuTitle = "PUMPKIN RAID"
       menuTagline = "Slice cursed pumpkins. Dodge bombs. Reap Halloween sweets!"
     }
+    let titleCol = themePalette().accent
     drawText(
       menuTitle,
       font: fontLarge,
       x: windowWidth / 2,
       y: heroY + sc(74),
-      color: SDL_Color(r: 255, g: 170, b: 45, a: 255),
+      color: SDL_Color(r: titleCol.0, g: titleCol.1, b: titleCol.2, a: 255),
       centered: true,
       renderer: renderer
     )
@@ -2099,6 +2106,16 @@ private final class TwoofyLinuxApp {
         primaryTop: (52, 184, 92),
         primaryBottom: (26, 126, 56),
         secondaryFill: (24, 54, 40)
+      )
+    case 3:
+      return (
+        accent: (72, 232, 255),
+        panelBg: (8, 22, 38),
+        panelHeader: (14, 42, 68),
+        cardFill: (12, 34, 58),
+        primaryTop: (28, 178, 218),
+        primaryBottom: (12, 108, 156),
+        secondaryFill: (16, 46, 74)
       )
     default:
       return (
@@ -2481,6 +2498,14 @@ private final class TwoofyLinuxApp {
         (duckTargetTex, "MEADOW TARGETS", "Slice before they fall! Bumping into your Duckling Hero also costs a life.", (255, 225, 105)),
         (duckHazardTex, "NAUGHTY DUCKS", "Watch out! Instant Game Over in Classic; -10 points in Arcade.", (255, 85, 115)),
         (duckPower1Tex, "GOLDEN DUCK POWER-UPS", "Triggers Pond Freeze, Double Points (2X), or Spring Frenzy waves!", (95, 225, 255)),
+      ]
+    case 3:
+      modalTitle = "HOW TO PLAY • TUX ARCTIC"
+      rows = [
+        (tuxHeroTex, "TUX ARCTIC SLASH", "Hold & drag anywhere to slice herring & chain 3X Aurora combos!", (72, 232, 255)),
+        (tuxTargetTex, "ARCTIC HERRING", "Slice fish before they drop! Bumping into Tux costs a life.", (145, 240, 255)),
+        (tuxHazardTex, "FROZEN SEA MINES", "Instant Game Over in Classic; -10 points in Arcade.", (255, 85, 115)),
+        (winterPowerTex, "AURORA CRYSTALS", "Triggers Polar Freeze, 2X Score, or Arctic Frenzy waves!", (95, 245, 195)),
       ]
     default:
       modalTitle = "HOW TO PLAY • PUMPKIN RAID"
