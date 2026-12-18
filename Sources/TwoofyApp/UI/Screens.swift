@@ -100,6 +100,35 @@ struct StartView: View {
   }
 }
 
+private struct WorldStoreRow: View {
+  let product: CryptThemeProduct
+  @ObservedObject var themeStore: ThemeStoreService
+  let onBuy: () -> Void
+
+  var body: some View {
+    let unlocked =
+      product.world.map { themeStore.isWorldUnlocked($0) }
+      ?? themeStore.purchasedProductIDs.contains(product.id)
+    HStack {
+      VStack(alignment: .leading, spacing: 2) {
+        Text(product.title).font(RaidTypography.caption).foregroundStyle(.white)
+        Text(product.subtitle).font(.caption2).foregroundStyle(.white.opacity(0.7))
+      }
+      Spacer()
+      if unlocked {
+        Text(product.isFreeStarter ? "FREE" : "OWNED")
+          .font(RaidTypography.caption)
+          .foregroundStyle(RaidTheme.amber)
+      } else {
+        Button("Buy \(themeStore.displayPrice(for: product))", action: onBuy)
+          .buttonStyle(.borderedProminent)
+      }
+    }
+    .padding(8)
+    .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.06)))
+  }
+}
+
 struct SettingsView: View {
   @EnvironmentObject private var model: AppModel
   @State private var parentalGateChallenge = ParentalGateChallenge.make(seed: 17)
@@ -107,7 +136,7 @@ struct SettingsView: View {
   @State private var parentalGateUnlocked = false
   @State private var showParentalGate = false
   @State private var pendingPurchaseID: String?
-  @State private var parentalChallenge = ParentalGateChallenge.generate(seed: 42)
+  @State private var parentalChallenge = ParentalGateChallenge.make(seed: 42)
   @State private var parentalInput = ""
 
   var body: some View {
@@ -172,44 +201,24 @@ struct SettingsView: View {
                     ).tag(world)
                   }
                 }
-                VStack(alignment: .leading, spacing: 8) {
-                  ForEach(CryptThemeProduct.catalog) { product in
-                    let unlocked =
-                      product.world.map { model.themeStore.isWorldUnlocked($0) }
-                      ?? model.themeStore.purchasedProductIDs.contains(product.id)
-                    HStack {
-                      VStack(alignment: .leading, spacing: 2) {
-                        Text(product.title).font(RaidTypography.caption).foregroundStyle(.white)
-                        Text(product.subtitle).font(.caption2).foregroundStyle(.white.opacity(0.7))
-                      }
-                      Spacer()
-                      if unlocked {
-                        Text(product.isFreeStarter ? "FREE" : "OWNED")
-                          .font(RaidTypography.caption)
-                          .foregroundStyle(RaidTheme.amber)
-                      } else {
-                        Button("Buy \(model.themeStore.displayPrice(for: product))") {
-                          parentalChallenge = ParentalGateChallenge.generate(
-                            seed: UInt64(Date().timeIntervalSince1970)
-                          )
-                          parentalInput = ""
-                          pendingPurchaseID = product.id
-                          showParentalGate = true
-                        }
-                        .buttonStyle(.borderedProminent)
-                      }
+                ForEach(CryptThemeProduct.catalog) { product in
+                  WorldStoreRow(
+                    product: product,
+                    themeStore: model.themeStore,
+                    onBuy: {
+                      parentalChallenge = ParentalGateChallenge.make(
+                        seed: UInt64(Date().timeIntervalSince1970)
+                      )
+                      parentalInput = ""
+                      pendingPurchaseID = product.id
+                      showParentalGate = true
                     }
-                    .padding(8)
-                    .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.06)))
-                  }
-                  Button("Restore Purchases") {
-                    Task { await model.themeStore.restorePurchases() }
-                  }
-                  .font(RaidTypography.caption)
-                  if let err = model.themeStore.lastErrorMessage {
-                    Text(err).font(.caption2).foregroundStyle(.red)
-                  }
+                  )
                 }
+                Button("Restore Purchases") {
+                  Task { await model.themeStore.restorePurchases() }
+                }
+                .font(RaidTypography.caption)
                 if showParentalGate {
                   VStack(alignment: .leading, spacing: 8) {
                     Text("PARENTAL GATE: \(parentalChallenge.prompt)")
@@ -221,7 +230,7 @@ struct SettingsView: View {
                         .frame(maxWidth: 120)
                       Button("Verify & Buy") {
                         if let answer = Int(parentalInput.trimmingCharacters(in: .whitespaces)),
-                          parentalChallenge.verify(answer: answer),
+                          parentalChallenge.verify(answer),
                           let pid = pendingPurchaseID
                         {
                           showParentalGate = false
