@@ -243,9 +243,14 @@ final class AppModelTests: XCTestCase {
   func testKidModeWorldSelectionAndStickersPersist() {
     let defaults = makeDefaults()
     let model = makeModel(defaults: defaults)
-    model.kidModeEnabled = true
+    XCTAssertEqual(model.selectedWorld, .tuxArctic)
     model.selectedWorld = .snowmanDodge
-    model.finishGame(
+    XCTAssertEqual(model.selectedWorld, .tuxArctic)
+    defaults.set([CryptThemeProduct.allWorldsBundleID], forKey: "TwoofyApp.iap.purchased.v1")
+    let unlockedModel = makeModel(defaults: defaults)
+    unlockedModel.kidModeEnabled = true
+    unlockedModel.selectedWorld = .snowmanDodge
+    unlockedModel.finishGame(
       RunSummary(
         mode: .classicRaid,
         score: 300,
@@ -255,7 +260,7 @@ final class AppModelTests: XCTestCase {
         assisted: false
       )
     )
-    XCTAssertEqual(model.unlockedStickers.map(\.id), ["candy-corn-crown"])
+    XCTAssertEqual(unlockedModel.unlockedStickers.map(\.id), ["candy-corn-crown"])
     let restored = makeModel(defaults: defaults)
     XCTAssertTrue(restored.kidModeEnabled)
     XCTAssertEqual(restored.selectedWorld, .snowmanDodge)
