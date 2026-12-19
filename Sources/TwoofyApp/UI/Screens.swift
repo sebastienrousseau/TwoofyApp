@@ -226,7 +226,8 @@ struct SettingsView: View {
                       .foregroundStyle(RaidTheme.amber)
                     HStack {
                       TextField("Answer", text: $parentalInput)
-                        .textFieldStyle(.roundedBorder)
+                        .padding(6)
+                        .background(RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.14)))
                         .frame(maxWidth: 120)
                       Button("Verify & Buy") {
                         if let answer = Int(parentalInput.trimmingCharacters(in: .whitespaces)),
