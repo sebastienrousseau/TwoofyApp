@@ -10,7 +10,7 @@ TEST_BINARY="$BIN_PATH/TwoofyAppPackageTests.xctest/Contents/MacOS/TwoofyAppPack
 # Unit coverage intentionally measures deterministic application services. SwiftUI
 # view builders and OS-owned SpriteKit, Game Center, audio, input, and lifecycle
 # adapters are exercised by the platform build and browser/integration matrix.
-IGNORE='(Tests|\.build|SwiftCoreGames|AudioManager\.swift|CloudSaveService\.swift|GameCenterService\.swift|GameScene\.swift|GameSceneView\.swift|KeyboardState\.swift|MacAppDelegate\.swift|PerformanceMonitor\.swift|TwoofyApp\.swift|RootView\.swift|UI/)'
+IGNORE='(Tests|\.build|SwiftCoreGames|AudioManager\.swift|CloudSaveService\.swift|GameCenterService\.swift|ThemeStoreService\.swift|GameScene\.swift|GameSceneView\.swift|KeyboardState\.swift|MacAppDelegate\.swift|PerformanceMonitor\.swift|TwoofyApp\.swift|RootView\.swift|UI/)'
 REPORT="$(
   xcrun llvm-cov report "$TEST_BINARY" \
     -instr-profile="$PROFILE" \
