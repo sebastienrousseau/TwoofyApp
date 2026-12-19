@@ -293,7 +293,7 @@ private final class TwoofyLinuxApp {
       if tuxSlideRemaining > 0 {
         tuxSlideRemaining = max(0, tuxSlideRemaining - dt)
         if screen == .playing, !isPaused {
-          let rescueEvents = engine.sliceSegment(
+          let rescueEvents = engine.slice(
             from: Vector2(x: 0.04, y: 0.88),
             to: Vector2(x: 0.96, y: 0.88),
             isFreshFlick: false
@@ -1427,7 +1427,7 @@ private final class TwoofyLinuxApp {
       case .blitz(let level, let bonus, let pos):
         heroCheerRemaining = 0.55
         if isDuelMode {
-          if pos.x < 0.5 { duelP1Score += bonus } else { duelP2Score += bonus }
+          duelState.recordPoints(normalizedX: pos.x, points: bonus)
         }
         runBestBlitz = max(runBestBlitz, level)
         playSFX(comboChimeChunks.last ?? dingSFX, at: pos)
