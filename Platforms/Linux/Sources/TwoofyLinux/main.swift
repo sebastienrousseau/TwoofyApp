@@ -94,8 +94,9 @@ private final class TwoofyLinuxApp {
   private var screen: AppScreen = .menu
   private var selectedMode: ArcadeMode = .classic
   private var isDuelMode = false
-  private var duelP1Score = 0
-  private var duelP2Score = 0
+  private var duelState = DuelScoreState()
+  private var musicDuckRemaining: Double = 0
+  private var tuxSlideRemaining: Double = 0
   private var engine = SliceEngine(seed: 1, mode: .classic)
 
   // Ghost blade-wielding hero state (purely visual — never causes self-collision deaths).
@@ -282,6 +283,23 @@ private final class TwoofyLinuxApp {
       }
       if heroCheerRemaining > 0 {
         heroCheerRemaining = max(0, heroCheerRemaining - dt)
+      }
+      if musicDuckRemaining > 0 {
+        musicDuckRemaining = max(0, musicDuckRemaining - dt)
+        if audioReady && !isMuted {
+          Mix_VolumeMusic(musicDuckRemaining > 0 ? 48 : 72)
+        }
+      }
+      if tuxSlideRemaining > 0 {
+        tuxSlideRemaining = max(0, tuxSlideRemaining - dt)
+        if screen == .playing, !isPaused {
+          let rescueEvents = engine.sliceSegment(
+            from: Vector2(x: 0.04, y: 0.88),
+            to: Vector2(x: 0.96, y: 0.88),
+            isFreshFlick: false
+          )
+          if !rescueEvents.isEmpty { handleEvents(rescueEvents) }
+        }
       }
       if screen == .playing {
         if !isPaused {
@@ -637,8 +655,9 @@ private final class TwoofyLinuxApp {
   private func startRun(mode: ArcadeMode, duel: Bool = false) {
     selectedMode = mode
     isDuelMode = duel
-    duelP1Score = 0
-    duelP2Score = 0
+    duelState = DuelScoreState()
+    musicDuckRemaining = 0
+    tuxSlideRemaining = 0
     isPaused = false
     pointerDown = false
     lastPointer = nil
@@ -1209,7 +1228,7 @@ private final class TwoofyLinuxApp {
         if kind == .target {
           if isDuelMode {
             let pts = engine.powerState.isDoubleScore ? 2 : 1
-            if pos.x < 0.5 { duelP1Score += pts } else { duelP2Score += pts }
+            duelState.recordPoints(normalizedX: pos.x, points: pts)
           }
           playSFX(sliceChunks.randomElement() ?? sliceSFX, at: pos)
           spawnSplitHalves(at: pos, cutAngle: angle)
@@ -1241,8 +1260,9 @@ private final class TwoofyLinuxApp {
         )
       case .combo(let count, let bonus, let pos):
         heroCheerRemaining = 0.55
+        musicDuckRemaining = 0.65
         if isDuelMode {
-          if pos.x < 0.5 { duelP1Score += bonus } else { duelP2Score += bonus }
+          duelState.recordPoints(normalizedX: pos.x, points: bonus)
         }
         if !comboChimeChunks.isEmpty {
           let pitchIdx = min(comboChimeChunks.count - 1, max(0, count - 3))
@@ -1265,6 +1285,8 @@ private final class TwoofyLinuxApp {
           )
         )
       case .critical(_, let bonus, let pos):
+        musicDuckRemaining = 0.55
+        if isDuelMode { duelState.recordPoints(normalizedX: pos.x, points: bonus) }
         playSFX(dingSFX, at: pos)
         callouts.append(
           FloatingCallout(
@@ -1279,6 +1301,7 @@ private final class TwoofyLinuxApp {
           )
         )
       case .powerActivated(let power, let pos):
+        musicDuckRemaining = 0.65
         playSFX(dingSFX, at: pos)
         let label: String
         let color: (UInt8, UInt8, UInt8)
@@ -1307,7 +1330,7 @@ private final class TwoofyLinuxApp {
         )
       case .bombSliced(let id, let pos, let fatal):
         if isDuelMode, !fatal {
-          if pos.x < 0.5 { duelP1Score = max(0, duelP1Score - 10) } else { duelP2Score = max(0, duelP2Score - 10) }
+          duelState.recordPoints(normalizedX: pos.x, points: -10)
         }
         playSFX(explodeSFX, at: pos)
         triggerShake(intensity: 12, duration: 0.35)
@@ -1368,6 +1391,11 @@ private final class TwoofyLinuxApp {
         screen = .gameOver
       case .bombParried(let id, let bonus, let pos):
         runParries += 1
+        musicDuckRemaining = 0.65
+        if isDuelMode { duelState.recordPoints(normalizedX: pos.x, points: bonus) }
+        if leaderboard.selectedDojoIndex == 3 {
+          tuxSlideRemaining = 3.0
+        }
         playSFX(comboChimeChunks.last ?? dingSFX, at: pos)
         hitStopRemaining = 0.04
         triggerShake(intensity: 7.0, duration: 0.16)
@@ -2816,6 +2844,24 @@ private final class TwoofyLinuxApp {
       SDL_RenderDrawLine(renderer, fx - dx, fy - dy, fx + dx, fy + dy)
     }
 
+    if tuxSlideRemaining > 0, let tux = tuxHeroTex {
+      let progress = 1.0 - (tuxSlideRemaining / 3.0)
+      let slideX = Int32(((0.1 + 0.8 * (0.5 + 0.5 * sin(progress * .pi * 3.0))) * w).rounded())
+      let slideY = Int32((0.88 * h).rounded())
+      var wake = SDL_Rect(x: 0, y: slideY + sc(16), w: windowWidth, h: sc(8))
+      SDL_SetRenderDrawColor(renderer, 95, 240, 255, 110)
+      SDL_RenderFillRect(renderer, &wake)
+      drawFit(
+        tux,
+        centerX: slideX,
+        centerY: slideY,
+        maxWidth: sc(96),
+        maxHeight: sc(96),
+        angleDeg: 78.0,
+        renderer: renderer
+      )
+    }
+
     // Soul Harvest ghost afterimages.
     let baseGSize = Int32(0.115 * minDim)
     let gSize = leaderboard.selectedDojoIndex == 1 ? Int32((Double(baseGSize) * 1.24).rounded()) : baseGSize
@@ -2935,7 +2981,7 @@ private final class TwoofyLinuxApp {
       SDL_SetRenderDrawColor(renderer, 255, 255, 255, 65)
       SDL_RenderFillRect(renderer, &divider)
       drawText(
-        "P1: \(duelP1Score)",
+        "P1: \(duelState.p1Score)",
         font: fontMedium,
         x: sc(28),
         y: sc(122),
@@ -2944,7 +2990,7 @@ private final class TwoofyLinuxApp {
         renderer: renderer
       )
       drawText(
-        "P2: \(duelP2Score)",
+        "P2: \(duelState.p2Score)",
         font: fontMedium,
         x: windowWidth - sc(86),
         y: sc(122),
@@ -3458,13 +3504,7 @@ private final class TwoofyLinuxApp {
 
     let reasonText: String
     if isDuelMode {
-      if duelP1Score > duelP2Score {
-        reasonText = "P1 WINS! \(duelP1Score) - \(duelP2Score)"
-      } else if duelP2Score > duelP1Score {
-        reasonText = "P2 WINS! \(duelP2Score) - \(duelP1Score)"
-      } else {
-        reasonText = "TIE GAME! \(duelP1Score) - \(duelP2Score)"
-      }
+      reasonText = duelState.winnerSummary
     } else {
       switch engine.endReason {
       case .threeDrops: reasonText = "Dropped 3 Pumpkins"

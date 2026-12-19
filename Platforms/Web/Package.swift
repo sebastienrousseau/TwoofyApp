@@ -9,7 +9,7 @@ let package = Package(
     .executable(name: "TwoofyWeb", targets: ["TwoofyWeb"])
   ],
   dependencies: [
-    .package(url: "https://github.com/sebastienrousseau/SwiftCoreGames.git", from: "0.0.22"),
+    .package(url: "https://github.com/sebastienrousseau/SwiftCoreGames.git", from: "0.0.23"),
     .package(url: "https://github.com/sebastienrousseau/SwiftCore.git", from: "0.0.4"),
     .package(url: "https://github.com/swiftwasm/JavaScriptKit.git", exact: "0.56.1"),
   ],
