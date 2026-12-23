@@ -267,7 +267,10 @@ final class AppModelTests: XCTestCase {
 
     XCTAssertEqual(CryptThemeProduct.product(for: .tuxArctic)?.isFreeStarter, true)
     XCTAssertEqual(unlockedModel.themeStore.displayPrice(for: CryptThemeProduct.catalog[0]), "FREE")
-    XCTAssertEqual(unlockedModel.themeStore.displayPrice(for: CryptThemeProduct.catalog[1]), "$1.99")
+    XCTAssertEqual(
+      unlockedModel.themeStore.displayPrice(for: CryptThemeProduct.catalog[1]),
+      "$1.99"
+    )
     XCTAssertTrue(unlockedModel.themeStore.isWorldUnlocked(.tuxArctic))
     XCTAssertTrue(unlockedModel.themeStore.isWorldUnlocked(.uglyDuckling))
   }
